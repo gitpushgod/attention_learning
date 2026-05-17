@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+set -eu
+
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+case "${1:-}" in
+  -h|--help|help)
+    exec python3 "$script_dir/utils/grading/grader.py" --help
+    ;;
+  scan|list|rubric|prompt|doctor|grade)
+    exec python3 "$script_dir/utils/grading/grader.py" "$@"
+    ;;
+  *)
+    exec python3 "$script_dir/utils/grading/grader.py" grade "$@"
+    ;;
+esac
